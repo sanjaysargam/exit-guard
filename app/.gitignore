@@ -42,3 +42,7 @@ app-example
 /ios
 /android
 google-services.json
+# Firebase service-account keys (secret): keep them outside the repo
+file.json
+*-firebase-adminsdk-*.json
+*service-account*.json

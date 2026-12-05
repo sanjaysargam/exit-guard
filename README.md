@@ -51,10 +51,13 @@ For wallet testing on an emulator, install the Mock MWA Wallet: `npx solana-mobi
 
 Alerts work without any setup: turn them on and new alerts show in the app's feed, and as notifications while the app is open. For push to a closed app, Android needs Firebase Cloud Messaging through the Expo Push Service:
 
-1. `npx eas-cli init` in `app/` to create an EAS project, then put its id in `app/.env` as `EAS_PROJECT_ID`.
+1. `npx eas-cli login`, then `npx eas-cli init` in `app/`. This creates the EAS project and writes its id to `app.json` (`expo.extra.eas.projectId`). To use a different project without editing `app.json`, set `EAS_PROJECT_ID` in `app/.env`.
 2. Create a Firebase project, add an Android app with package `fun.exitguard.app`, and save its `google-services.json` in `app/` (git-ignored).
-3. Upload the FCM V1 service-account key to EAS: `npx eas-cli credentials` → Android → Google Service Account → FCM V1.
-4. Rebuild the app (`npm run android`).
+3. In Firebase → Project settings → Service accounts, generate a private key (keep it out of the repo), then upload it: `npx eas-cli credentials -p android` → Google Service Account → FCM V1 → upload.
+4. Regenerate the native project and rebuild: `npx expo prebuild -p android`, then `npm run android`. A plain `run:android` reuses the existing `android/` folder and misses `google-services.json`.
+5. In the app, turn Rug alerts on. The card should say push alerts arrive even when the app is closed.
+
+On an emulator, use a Google Play system image: FCM needs Google Play services. Android also drops pushes for an app that was force-stopped, until it is opened again.
 
 Demo helper: start the backend with `ENABLE_TEST_ALERTS=1`, turn alerts on for a wallet, then `curl -X POST http://localhost:8787/alerts/<wallet>/test` to fire a sample alert.
 

@@ -7,9 +7,7 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "blockedPermissions": [
-        "android.permission.SYSTEM_ALERT_WINDOW"
-      ],
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
       "package": "fun.exitguard.app",
       "predictiveBackGestureEnabled": false
     },
@@ -64,6 +62,12 @@
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "69633625-0243-405f-9517-1c7d0da3d551"
+      }
+    },
+    "owner": "sanjaysargam"
   }
 }
