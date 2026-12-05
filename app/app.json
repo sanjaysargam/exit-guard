@@ -54,6 +54,12 @@
         {
           "version": "4.1.2"
         }
+      ],
+      [
+        "./plugins/with-release-signing",
+        {
+          "architectures": "arm64-v8a,x86_64"
+        }
       ]
     ],
     "scheme": "exitguard",

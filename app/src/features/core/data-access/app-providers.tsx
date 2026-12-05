@@ -10,9 +10,8 @@ import { ClusterProvider, useAppCluster } from '@/features/cluster/data-access/c
 import { createClusterProps } from '@/features/cluster/data-access/create-cluster-props'
 import { ShellUiThemeStatusBar } from '@/features/shell/ui/shell-ui-theme-status-bar'
 
-// Shown in the wallet's authorize sheet. TODO: set uri (and icon) to the project's real HTTPS site
-// before dApp Store submission so wallets can verify the dApp identity.
-const identity: AppIdentity = { name: 'Exit Guard', uri: 'app://exitguard' }
+// Shown in the wallet's authorize sheet. Wallets use the HTTPS uri to identify the dApp.
+const identity: AppIdentity = { name: 'Exit Guard', uri: 'https://github.com/sanjaysargam/exit-guard' }
 const queryClient = new QueryClient()
 const clusterConfig = createClusterProps()
 

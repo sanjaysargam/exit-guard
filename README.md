@@ -54,7 +54,7 @@ Requires the Android SDK and a device or emulator. Use a development build; Expo
 
 ```bash
 cd app
-cp .env.example .env        # set EXPO_PUBLIC_API_URL (emulator default: http://10.0.2.2:8787)
+cp .env.example .env        # optional: EXPO_PUBLIC_API_URL for a local backend (emulator: http://10.0.2.2:8787); default is the hosted one
 npm install
 npm run android
 ```
@@ -74,6 +74,36 @@ Alerts work without any setup: turn them on and new alerts show in the app's fee
 On an emulator, use a Google Play system image: FCM needs Google Play services. Android also drops pushes for an app that was force-stopped, until it is opened again.
 
 Demo helper: start the backend with `ENABLE_TEST_ALERTS=1`, turn alerts on for a wallet, then `curl -X POST http://localhost:8787/alerts/<wallet>/test` to fire a sample alert.
+
+### Release APK
+
+The release build bundles the JS (no Metro), talks to the hosted backend (`https://exit-guard-api.onrender.com` unless `EXPO_PUBLIC_API_URL` is set), and starts on Mainnet. The config plugin `app/plugins/with-release-signing.js` signs it with your own keystore, builds only `arm64-v8a` (Seeker and modern phones) and `x86_64` (emulator), and gives Gradle enough memory for R8.
+
+1. Create a keystore once, in `app/` (both files are git-ignored):
+
+   ```bash
+   keytool -genkeypair -v -storetype PKCS12 -keystore exit-guard-release.jks -alias exit-guard -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+   Then create `app/keystore.properties`:
+
+   ```properties
+   storeFile=exit-guard-release.jks
+   storePassword=...
+   keyAlias=exit-guard
+   keyPassword=...
+   ```
+
+   **Back up both files somewhere safe.** dApp Store updates must be signed with the same key; if it is lost, the app cannot be updated. Without `keystore.properties`, release builds fall back to the debug key.
+2. Build:
+
+   ```bash
+   cd app
+   npx expo prebuild -p android
+   cd android && ./gradlew app:assembleRelease
+   ```
+
+   The APK is `app/android/app/build/outputs/apk/release/app-release.apk`. Check its signer with `apksigner verify --print-certs app-release.apk`. To replace a debug build on a device, uninstall that build first, because the signing keys differ.
 
 ## How the CoinGecko API is used
 
@@ -116,7 +146,8 @@ Each wallet, token and alert type fires at most once an hour, and positions unde
 - [x] One-tap exit: Jupiter Swap V2 order → sign with MWA → execute (USDC / SOL / SKR, 50% / 100%)
 - [ ] Seeker Connect one-tap connect
 - [ ] SGT-verified Pro tier
-- [ ] Release APK + dApp Store submission
+- [x] Signed release APK (Mainnet by default, hosted backend)
+- [ ] dApp Store submission
 
 ## Screenshots
 
