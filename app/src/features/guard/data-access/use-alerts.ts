@@ -46,6 +46,9 @@ export function useAlerts(wallet: string) {
   const feed = useQuery({
     queryFn: async () => {
       const result = await fetchAlerts(wallet)
+      // The backend's store is not persistent on free hosting; re-register if it forgot us.
+      const current = load(wallet)
+      if (current && !result.watching) await subscribeAlerts(wallet, current.pushToken).catch(() => undefined)
       notifyNew(wallet, result.alerts)
       return result
     },

@@ -34,6 +34,20 @@ Try it: `curl http://localhost:8787/wallet/<solana-address>/triage`
 
 Optional: set `JUPITER_API_KEY` in `.env` for higher Jupiter rate limits (keyless is 0.5 req/s on quotes).
 
+### Deploy the backend (Render, free plan)
+
+The backend is one long-running Node process: the alert watcher polls on its own timer. It runs on Render's free web service (no card; 750 instance hours a month covers one service all month) using the [`render.yaml`](render.yaml) Blueprint:
+
+1. Push this repo to GitHub.
+2. In Render: **New → Blueprint**, pick the repo. Render reads `render.yaml` (root `server/`, `npm ci`, `npm start`, health check `/health`).
+3. Enter `COINGECKO_API_KEY` when asked. Optional variables are listed in `server/.env.example` (`JUPITER_API_KEY`, `WATCH_INTERVAL_MS`, `ENABLE_TEST_ALERTS`, ...).
+4. Set `EXPO_PUBLIC_API_URL=https://<service>.onrender.com` in `app/.env` and rebuild the app.
+
+How the free tier's limits are handled:
+
+- **Sleep:** free services sleep after 15 minutes without inbound requests, which would stop the watcher. While any wallet is subscribed, the server requests its own public `/health` every 10 minutes (`RENDER_EXTERNAL_URL`, set by Render), so it stays awake only when there is something to watch. A request to a sleeping service takes up to about a minute while it starts.
+- **No persistent disk:** alert subscriptions and the feed live in a JSON file that is lost on redeploy or restart. The app re-registers its subscription whenever the backend reports it is not watching the wallet, so alerts recover on the next feed poll. The watcher's one-hour history rebuilds over the following checks.
+
 ### App
 
 Requires the Android SDK and a device or emulator. Use a development build; Expo Go is not supported.

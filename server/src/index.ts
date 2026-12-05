@@ -1,3 +1,5 @@
+import { join } from 'node:path'
+
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
@@ -18,7 +20,11 @@ if (!apiKey) {
 }
 
 const cg = new CoinGeckoClient(apiKey)
-const store = new AlertStore(process.env.ALERTS_STORE_PATH ?? 'data/alerts.json')
+// On Railway, keep subscriptions on the attached volume so they survive redeploys.
+const storePath =
+  process.env.ALERTS_STORE_PATH ??
+  (process.env.RAILWAY_VOLUME_MOUNT_PATH ? join(process.env.RAILWAY_VOLUME_MOUNT_PATH, 'alerts.json') : 'data/alerts.json')
+const store = new AlertStore(storePath)
 const watcher = new Watcher(cg, store, Number(process.env.WATCH_INTERVAL_MS) || DEFAULT_INTERVAL_MS)
 const app = new Hono()
 
@@ -137,5 +143,26 @@ app.onError((err, c) => {
 const port = Number(process.env.PORT ?? 8787)
 serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, () => {
   console.log(`Exit Guard API listening on http://localhost:${port}`)
-  if (process.env.DISABLE_WATCHER !== '1') watcher.start()
+  console.log(`Alert store: ${storePath}`)
+  if (process.env.DISABLE_WATCHER !== '1') {
+    watcher.start()
+    startKeepAwake()
+  }
 })
+
+// Render's free tier sleeps after 15 minutes without inbound requests, which would stop the
+// watcher. While any wallet is subscribed, call our own public URL so the service stays awake.
+// RENDER_EXTERNAL_URL is set by Render; KEEP_AWAKE_URL overrides it for other hosts.
+function startKeepAwake() {
+  const base = process.env.KEEP_AWAKE_URL ?? process.env.RENDER_EXTERNAL_URL
+  if (!base) return
+  const url = `${base.replace(/\/$/, '')}/health`
+  setInterval(
+    () => {
+      if (store.watchedWallets().length === 0) return
+      fetch(url).catch((e: Error) => console.error(`Keep-awake ping failed: ${e.message}`))
+    },
+    10 * 60 * 1000,
+  )
+  console.log(`Keep-awake: pinging ${url} every 10 min while wallets are watched`)
+}

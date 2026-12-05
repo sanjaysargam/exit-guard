@@ -1,0 +1,17 @@
+# Render Blueprint: deploys the Exit Guard backend on the free plan.
+# Render dashboard → New → Blueprint → pick this repo. You'll be asked for COINGECKO_API_KEY.
+services:
+  - type: web
+    name: exit-guard-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: NODE_VERSION
+        value: "24"
