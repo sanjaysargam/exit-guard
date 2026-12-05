@@ -16,6 +16,8 @@ export interface TriageToken {
   valueUsd: number | null
   priceChange24hPct: number | null
   liquidityUsd: number | null
+  /** Share of supply held by the token's developer wallet, per CoinGecko. */
+  developerHoldingPct: number | null
   realizedPnlUsd: number | null
   unrealizedPnlUsd: number | null
   risk: RiskResult
@@ -58,6 +60,7 @@ export async function buildTriage(cg: CoinGeckoClient, wallet: string): Promise<
       const p = pnlByMint.get(b.address)
       const liquidityUsd = toNumber(b.total_reserve_in_usd)
       const priceChange24hPct = toNumber(b.h24_price_change_percentage)
+      const developerHoldingPct = toNumber(info?.developer_holding_percentage)
       return {
         mint: b.address,
         symbol: b.symbol,
@@ -70,6 +73,7 @@ export async function buildTriage(cg: CoinGeckoClient, wallet: string): Promise<
         valueUsd: toNumber(b.value_usd),
         priceChange24hPct,
         liquidityUsd,
+        developerHoldingPct,
         realizedPnlUsd: toNumber(p?.realized_pnl_usd),
         unrealizedPnlUsd: toNumber(p?.unrealized_pnl_usd),
         risk: scoreRisk({
@@ -78,7 +82,7 @@ export async function buildTriage(cg: CoinGeckoClient, wallet: string): Promise<
           freezeAuthority: info?.freeze_authority ?? null,
           gtScore: info?.gt_score ?? null,
           top10HolderPct: toNumber(info?.holders?.distribution_percentage?.top_10),
-          developerHoldingPct: toNumber(info?.developer_holding_percentage),
+          developerHoldingPct,
           liquidityUsd,
           priceChange24hPct,
         }),

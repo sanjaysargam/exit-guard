@@ -3,6 +3,7 @@ import { Card } from 'heroui-native/card'
 import { Linking, Pressable, Text, View } from 'react-native'
 
 import { useWalletTriage } from '@/features/guard/data-access/use-wallet-triage'
+import { GuardUiAlertsCard } from '@/features/guard/ui/guard-ui-alerts-card'
 import { GuardUiTokenCard } from '@/features/guard/ui/guard-ui-token-card'
 import { formatSignedUsd, formatUsd } from '@/features/guard/util/format'
 import { useTheme } from '@/features/shell/data-access/use-theme'
@@ -51,6 +52,8 @@ export function GuardFeatureTriage({ address, canExit = false }: { address: stri
           )}
         </Card.Body>
       </Card>
+
+      <GuardUiAlertsCard wallet={address} />
 
       {triage.isError ? (
         <WalletUiStatusAlert description={formatError(triage.error)} status="danger" title="Triage error" />

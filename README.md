@@ -4,7 +4,7 @@ Rug, dev-dump and liquidity-pull alerts for the tokens you **already hold**, wit
 
 Built for the Superteam × CoinGecko **Long Tail** hackathon, *Seeker Mobile Apps with CoinGecko Data* track.
 
-> Status: wallet triage, risk scoring, watch mode and the one-tap exit swap work. Push alerts come next (see Roadmap).
+> Status: wallet triage, risk scoring, watch mode, rug alerts and the one-tap exit swap work (see Roadmap).
 
 ## Why
 
@@ -15,7 +15,7 @@ Most Solana memecoins rug or die. Price alerts fire after the crash. Exit Guard 
 ```
 exit-guard/
   app/      Expo + React Native app (from the official Solana Mobile expo-kit-wallet template)
-  server/   Node + Hono backend: CoinGecko proxy, risk scoring and Jupiter swap proxy (keeps API keys out of the APK)
+  server/   Node + Hono backend: CoinGecko proxy, risk scoring, alert watcher and Jupiter swap proxy (keeps API keys out of the APK)
 ```
 
 ## Setup
@@ -47,6 +47,17 @@ npm run android
 
 For wallet testing on an emulator, install the Mock MWA Wallet: `npx solana-mobile@latest device install fakewallet`.
 
+### Push alerts (optional setup)
+
+Alerts work without any setup: turn them on and new alerts show in the app's feed, and as notifications while the app is open. For push to a closed app, Android needs Firebase Cloud Messaging through the Expo Push Service:
+
+1. `npx eas-cli init` in `app/` to create an EAS project, then put its id in `app/.env` as `EAS_PROJECT_ID`.
+2. Create a Firebase project, add an Android app with package `fun.exitguard.app`, and save its `google-services.json` in `app/` (git-ignored).
+3. Upload the FCM V1 service-account key to EAS: `npx eas-cli credentials` → Android → Google Service Account → FCM V1.
+4. Rebuild the app (`npm run android`).
+
+Demo helper: start the backend with `ENABLE_TEST_ALERTS=1`, turn alerts on for a wallet, then `curl -X POST http://localhost:8787/alerts/<wallet>/test` to fire a sample alert.
+
 ## How the CoinGecko API is used
 
 All calls go through `server/` and use the Pro API (`x-cg-pro-api-key`). The app never sees the key.
@@ -58,7 +69,18 @@ All calls go through `server/` and use the Pro API (`x-cg-pro-api-key`). The app
 | `GET /onchain/networks/solana/tokens/{mint}/info` | Honeypot flag, mint and freeze authority, GT score, top-10 holder %, developer holding % |
 | `GET /onchain/networks/solana/pools/{pool}/liquidity_events?kind=remove` | Liquidity pulls (PumpSwap and Meteora DAMM v2 pools) |
 
-Risk scoring lives in [`server/src/risk.ts`](server/src/risk.ts). Every screen that shows this data carries the attribution *"Data provided by CoinGecko · On-chain data provided by GeckoTerminal"*.
+Risk scoring lives in [`server/src/risk.ts`](server/src/risk.ts).
+
+**Rug alerts** come from the same data. The backend watcher ([`server/src/watcher.ts`](server/src/watcher.ts)) re-runs the triage for every subscribed wallet every 5 minutes and compares each token against its last hour of history ([`server/src/alerts.ts`](server/src/alerts.ts)):
+
+| Alert | Signal (CoinGecko field) | Fires at |
+|---|---|---|
+| Liquidity pulled | `total_reserve_in_usd` from wallet balances | 30% below the hour's peak (critical at 60%) |
+| Developer selling | `developer_holding_percentage` from token info | down at least 1 point and 25% of the dev's holding |
+| Price crash | `price_usd` from wallet balances | 25% below the hour's peak (critical at 50%) |
+| Risk raised | Exit Guard's risk score | crosses into high or critical |
+
+Each wallet, token and alert type fires at most once an hour, and positions under $5 are ignored. Every screen that shows this data carries the attribution *"Data provided by CoinGecko · On-chain data provided by GeckoTerminal"*.
 
 ## How Solana Mobile is used
 
@@ -71,8 +93,9 @@ Risk scoring lives in [`server/src/risk.ts`](server/src/risk.ts). Every screen t
 
 - [x] Wallet triage: holdings × PnL × risk score
 - [x] Watch any wallet (read-only), plus "Try a live wallet": the backend's `/sample-wallet` picks a recent Pump.fun trader so a fresh install never shows an empty screen
-- [ ] Backend watcher: liquidity removals and the OnchainPoolStats WebSocket for held pools
-- [ ] Push alerts (expo-notifications + FCM)
+- [x] Backend watcher: liquidity pull, dev dump, price crash and risk-raised alerts from polled CoinGecko data
+- [x] Push alerts (expo-notifications + Expo Push Service / FCM), with an in-app feed and local-notification fallback
+- [ ] Faster detection: the OnchainPoolStats WebSocket for held pools
 - [x] One-tap exit: Jupiter Swap V2 order → sign with MWA → execute (USDC / SOL / SKR, 50% / 100%)
 - [ ] Seeker Connect one-tap connect
 - [ ] SGT-verified Pro tier

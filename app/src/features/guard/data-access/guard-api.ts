@@ -16,6 +16,7 @@ export interface TriageToken {
   valueUsd: number | null
   priceChange24hPct: number | null
   liquidityUsd: number | null
+  developerHoldingPct: number | null
   realizedPnlUsd: number | null
   unrealizedPnlUsd: number | null
   risk: { score: number; level: RiskLevel; reasons: string[] }
@@ -105,4 +106,39 @@ export function executeExit(signedTransaction: string, requestId: string): Promi
     headers: { 'content-type': 'application/json' },
     method: 'POST',
   })
+}
+
+export type AlertKind = 'liquidity_pull' | 'dev_dump' | 'price_crash' | 'risk_up' | 'test'
+
+export interface GuardAlert {
+  id: string
+  wallet: string
+  mint: string
+  symbol: string
+  kind: AlertKind
+  severity: 'warning' | 'critical'
+  title: string
+  body: string
+  at: string
+}
+
+function postJson<T>(path: string, body: unknown): Promise<T> {
+  return getJson<T>(path, {
+    body: JSON.stringify(body),
+    headers: { 'content-type': 'application/json' },
+    method: 'POST',
+  })
+}
+
+/** Starts backend watching for a wallet. Without a push token alerts only reach the in-app feed. */
+export function subscribeAlerts(wallet: string, pushToken: string | null): Promise<{ ok: true; push: boolean }> {
+  return postJson('/alerts/subscribe', { pushToken, wallet })
+}
+
+export function unsubscribeAlerts(wallet: string, pushToken: string | null): Promise<{ ok: true }> {
+  return postJson('/alerts/unsubscribe', { pushToken, wallet })
+}
+
+export function fetchAlerts(wallet: string): Promise<{ alerts: GuardAlert[]; watching: boolean }> {
+  return getJson(`/alerts/${wallet}`)
 }

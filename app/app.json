@@ -45,6 +45,13 @@
       "expo-status-bar",
       "expo-font",
       [
+        "expo-notifications",
+        {
+          "color": "#2563eb",
+          "defaultChannel": "exit-alerts"
+        }
+      ],
+      [
         "./plugins/with-cmake-version",
         {
           "version": "4.1.2"
