@@ -5,7 +5,9 @@ import { Linking, Pressable, Text, View } from 'react-native'
 import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { EXIT_TARGETS, type ExitTarget, type TriageToken } from '@/features/guard/data-access/guard-api'
 import { exitAmount, useExitQuote, useExitSwap } from '@/features/guard/data-access/use-exit-swap'
+import { useGuardWallet } from '@/features/guard/data-access/use-guard-wallet'
 import { formatUsd } from '@/features/guard/util/format'
+import { isSeekerCancel } from '@/features/seeker/data-access/use-seeker-connect'
 import { ellipsify } from '@/features/wallet/util/ellipsify'
 import { formatError } from '@/features/wallet/util/format-error'
 
@@ -55,8 +57,10 @@ export function GuardUiExitPanel({ token, walletAddress }: { token: TriageToken;
   const isTargetToken = EXIT_TARGETS[target].mint === token.mint
   const quote = useExitQuote(params, !isTargetToken)
   const swap = useExitSwap(walletAddress)
+  const { source } = useGuardWallet()
   const order = quote.data
-  const isMainnet = cluster.id === 'solana:mainnet'
+  // Seeker Connect is registered for mainnet; only the MWA path follows the cluster setting.
+  const isMainnet = source === 'seeker' || cluster.id === 'solana:mainnet'
   const impact = order?.priceImpact === null || order?.priceImpact === undefined ? null : Math.abs(order.priceImpact)
   const canSign = isMainnet && !isTargetToken && !!order?.transaction && !swap.isPending
 
@@ -120,7 +124,7 @@ export function GuardUiExitPanel({ token, walletAddress }: { token: TriageToken;
           Swaps run on mainnet only. Switch the cluster to Mainnet in Settings to sign.
         </Text>
       ) : null}
-      {swap.isError ? <Text className="text-sm text-red-600">{formatError(swap.error)}</Text> : null}
+      {swap.isError && !isSeekerCancel(swap.error) ? <Text className="text-sm text-red-600">{formatError(swap.error)}</Text> : null}
 
       <Button
         isDisabled={!canSign}

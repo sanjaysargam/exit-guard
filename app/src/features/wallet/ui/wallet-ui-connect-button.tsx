@@ -42,7 +42,12 @@ export function WalletUiConnectButton({
   children = 'Connect Wallet',
   connect,
   size,
-}: PropsWithChildren<{ connect: () => Promise<unknown>; size?: ButtonRootProps['size'] }>) {
+  variant,
+}: PropsWithChildren<{
+  connect: () => Promise<unknown>
+  size?: ButtonRootProps['size']
+  variant?: ButtonRootProps['variant']
+}>) {
   const { toast } = useToast()
 
   async function handleConnect() {
@@ -71,7 +76,7 @@ export function WalletUiConnectButton({
   }
 
   return (
-    <Button size={size} onPress={() => void handleConnect()}>
+    <Button size={size} variant={variant} onPress={() => void handleConnect()}>
       {children}
     </Button>
   )

@@ -8,10 +8,10 @@ import type { PropsWithChildren, ReactNode } from 'react'
 
 import { ClusterProvider, useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { createClusterProps } from '@/features/cluster/data-access/create-cluster-props'
+import { APP_IDENTITY } from '@/features/core/data-access/app-identity'
 import { ShellUiThemeStatusBar } from '@/features/shell/ui/shell-ui-theme-status-bar'
 
-// Shown in the wallet's authorize sheet. Wallets use the HTTPS uri to identify the dApp.
-const identity: AppIdentity = { name: 'Exit Guard', uri: 'https://github.com/sanjaysargam/exit-guard' }
+const identity: AppIdentity = APP_IDENTITY
 const queryClient = new QueryClient()
 const clusterConfig = createClusterProps()
 

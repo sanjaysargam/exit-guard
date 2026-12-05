@@ -132,8 +132,9 @@ Each wallet, token and alert type fires at most once an hour, and positions unde
 ## How Solana Mobile is used
 
 - Scaffolded with `npx solana-mobile@latest create` (template `expo-kit-wallet`).
-- Wallet connect and signing through Mobile Wallet Adapter (`@wallet-ui/react-native-kit`).
-- **One-tap exit:** on any token in your connected wallet, tap *Exit position*, pick USDC, SOL or SKR and 50% or 100%. The backend gets a Jupiter Swap API v2 order (`/swap/order`), the app has the wallet sign it over MWA, and the backend submits it with Jupiter `/execute` (`/swap/execute`). The app shows the quote, price impact and slippage first, warns above 5% impact, and links the confirmed transaction on Solscan. Swaps are mainnet only, so the app cluster must be set to Mainnet to sign; the quote shows on any cluster. Exit is hidden in watch mode, since you can't sign for someone else's wallet.
+- **Seeker Connect** (`@solana-mobile/seeker-connect-react-native`): on a Seeker (any certified device), the Guard screen leads with a *Connect with Seeker* button. It opens the Seeker's own wallet directly, with no wallet chooser, on mainnet, and the cached authorization signs the exit swap too. The app checks `walletAvailability()` first, so other phones see the regular connect button instead, and *Use another wallet* is always there. The SDK's own progress and error dialogs are used as is. The button is the app's own, because the SDK's native `SeekerConnectButton` (0.2.0) crashes under Fabric on React Native 0.88: its ComposeView is measured before it is attached to a window.
+- Wallet connect and signing through Mobile Wallet Adapter (`@wallet-ui/react-native-kit`) on every other device.
+- **One-tap exit:** on any token in your connected wallet, tap *Exit position*, pick USDC, SOL or SKR and 50% or 100%. The backend gets a Jupiter Swap API v2 order (`/swap/order`), the app has the wallet sign it (Seeker Connect or MWA), and the backend submits it with Jupiter `/execute` (`/swap/execute`). The app shows the quote, price impact and slippage first, warns above 5% impact, and links the confirmed transaction on Solscan. Swaps are mainnet only: Seeker Connect always is, and with MWA the app cluster must be set to Mainnet to sign; the quote shows on any cluster. Exit is hidden in watch mode, since you can't sign for someone else's wallet.
 - Seeker Genesis Token check (`@solana-mobile/skr-genesis-token`), planned for unlocking the higher alert tier.
 
 ## Roadmap
@@ -144,7 +145,7 @@ Each wallet, token and alert type fires at most once an hour, and positions unde
 - [x] Push alerts (expo-notifications + Expo Push Service / FCM), with an in-app feed and local-notification fallback
 - [ ] Faster detection: the OnchainPoolStats WebSocket for held pools
 - [x] One-tap exit: Jupiter Swap V2 order → sign with MWA → execute (USDC / SOL / SKR, 50% / 100%)
-- [ ] Seeker Connect one-tap connect
+- [x] Seeker Connect one-tap connect (needs a test on a real Seeker)
 - [ ] SGT-verified Pro tier
 - [x] Signed release APK (Mainnet by default, hosted backend)
 - [ ] dApp Store submission

@@ -1,8 +1,8 @@
-import { getBase64Decoder, getBase64Encoder, getTransactionDecoder, getTransactionEncoder } from '@solana/kit'
+import { getBase64Decoder, getBase64Encoder } from '@solana/kit'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useMobileWallet } from '@wallet-ui/react-native-kit'
 
 import { executeExit, type ExitTarget, fetchExitOrder } from '@/features/guard/data-access/guard-api'
+import { useGuardWallet } from '@/features/guard/data-access/use-guard-wallet'
 
 export interface ExitParams {
   inputMint: string
@@ -31,11 +31,11 @@ export function useExitQuote(params: ExitParams, enabled: boolean) {
 }
 
 /**
- * Fetches a fresh order (a preview quote may have expired), has the wallet sign it over
- * Mobile Wallet Adapter, then hands it to Jupiter through the backend to land on-chain.
+ * Fetches a fresh order (a preview quote may have expired), has the wallet sign it (Seeker
+ * Connect or Mobile Wallet Adapter), then hands it to Jupiter through the backend to land on-chain.
  */
 export function useExitSwap(walletAddress: string) {
-  const { signTransactions } = useMobileWallet()
+  const { signTransactionBytes } = useGuardWallet()
   const queryClient = useQueryClient()
 
   return useMutation({
@@ -44,9 +44,8 @@ export function useExitSwap(walletAddress: string) {
       if (!order.transaction || !order.requestId) {
         throw new Error(order.errorMessage ?? 'Jupiter could not build this swap. Try again shortly.')
       }
-      const transaction = getTransactionDecoder().decode(getBase64Encoder().encode(order.transaction))
-      const signed = await signTransactions(transaction)
-      const signedBase64 = getBase64Decoder().decode(getTransactionEncoder().encode(signed))
+      const signed = await signTransactionBytes(new Uint8Array(getBase64Encoder().encode(order.transaction)))
+      const signedBase64 = getBase64Decoder().decode(signed)
       const result = await executeExit(signedBase64, order.requestId)
       if (result.status !== 'Success' || !result.signature) {
         throw new Error(result.error ?? `Swap failed${result.code === null ? '' : ` (code ${result.code})`}`)
