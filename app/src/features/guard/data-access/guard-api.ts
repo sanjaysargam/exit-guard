@@ -32,9 +32,10 @@ export interface Triage {
   attribution: string[]
 }
 
-// 10.0.2.2 is the host machine as seen from the Android emulator.
-// On a real device set EXPO_PUBLIC_API_URL to your machine's LAN IP or a deployed URL.
-export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:8787'
+// Defaults to the hosted backend (Render), so any build works out of the box.
+// For local development set EXPO_PUBLIC_API_URL in app/.env, e.g. http://10.0.2.2:8787 on the
+// Android emulator (the host machine) or your machine's LAN IP on a real device.
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'https://exit-guard-api.onrender.com'
 
 async function getJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, init)
