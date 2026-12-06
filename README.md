@@ -1,10 +1,31 @@
 # RugRadar
 
+<p align="center"><img src="store/banner-1200x600.png" alt="RugRadar: see the rug coming" width="720"></p>
+
 Rug, dev-dump and liquidity-pull alerts for the tokens you **already hold**, with a one-tap exit, built for the Solana Seeker phone.
 
 Built for the Superteam × CoinGecko **Long Tail** hackathon, *Seeker Mobile Apps with CoinGecko Data* track.
 
-> Status: wallet triage, risk scoring, watch mode, rug alerts and the one-tap exit swap work (see Roadmap).
+> Status: wallet triage, risk scoring, watch mode, rug alerts and the one-tap exit swap work, tested on a real Android phone with Phantom (see Roadmap). Release APK: version 1.0.0.
+
+## Screenshots
+
+From the release build on a real Android phone (dark theme). All screens are in [`store/screenshots/`](store/screenshots).
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="store/screenshots/00-connect.png" alt="Connect" width="200"><br><sub>Connect</sub></td>
+    <td align="center" width="25%"><img src="store/screenshots/11-watch-triage.png" alt="Wallet triage" width="200"><br><sub>Wallet triage</sub></td>
+    <td align="center" width="25%"><img src="store/screenshots/12-watch-token-card.png" alt="Risk score and reasons" width="200"><br><sub>Risk score and reasons</sub></td>
+    <td align="center" width="25%"><img src="store/screenshots/13-push-alert.png" alt="Push alert, app closed" width="200"><br><sub>Push alert, app closed</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="store/screenshots/01-guard-connected.png" alt="Your wallet with alerts on" width="200"><br><sub>Your wallet with alerts on</sub></td>
+    <td align="center" width="25%"><img src="store/screenshots/09-watch-form.png" alt="Watch any wallet" width="200"><br><sub>Watch any wallet</sub></td>
+    <td align="center" width="25%"><img src="store/screenshots/03-wallet.png" alt="Wallet" width="200"><br><sub>Wallet</sub></td>
+    <td align="center" width="25%"><img src="store/screenshots/07-settings.png" alt="Settings" width="200"><br><sub>Settings</sub></td>
+  </tr>
+</table>
 
 ## Why
 
@@ -16,6 +37,7 @@ Most Solana memecoins rug or die. Price alerts fire after the crash. RugRadar wa
 exit-guard/
   app/      Expo + React Native app (from the official Solana Mobile expo-kit-wallet template)
   server/   Node + Hono backend: CoinGecko proxy, risk scoring, alert watcher and Jupiter swap proxy (keeps API keys out of the APK)
+  store/    dApp Store listing copy, icon, banner and screenshots
 ```
 
 ## Setup
@@ -148,8 +170,6 @@ Each wallet, token and alert type fires at most once an hour, and positions unde
 - [x] Seeker Connect one-tap connect (needs a test on a real Seeker)
 - [ ] SGT-verified Pro tier
 - [x] Signed release APK (Mainnet by default, hosted backend)
+- [x] dApp Store assets: icon, banner, listing copy, [privacy policy](PRIVACY.md), screenshots
 - [ ] dApp Store submission
 
-## Screenshots
-
-_TODO: 2–4 screenshots or GIFs._
