@@ -12,7 +12,9 @@ export function formatUsd(value: number | null): string {
 
 export function formatSignedUsd(value: number | null): string {
   if (value === null) return '—'
-  return `${value >= 0 ? '+' : '−'}${formatUsd(Math.abs(value))}`
+  // Anything that rounds to $0.00 gets no sign.
+  if (Math.abs(value) < 0.005) return formatUsd(0)
+  return `${value > 0 ? '+' : '−'}${formatUsd(Math.abs(value))}`
 }
 
 export function formatPct(value: number | null): string {

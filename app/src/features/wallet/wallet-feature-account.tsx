@@ -15,8 +15,21 @@ import { formatError } from '@/features/wallet/util/format-error'
 
 const WALLET_DISCONNECT_TOAST_ID = 'wallet-disconnect-error'
 
+/** Wallets report ids like "phantom-wallet"; turn those into "Phantom". */
+function walletDisplayName(label: string | undefined): string {
+  if (!label) return 'Mobile wallet'
+  const words = label
+    .replace(/[-_]+/g, ' ')
+    .replace(/\bwallet\b/gi, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+  if (words.length === 0) return 'Mobile wallet'
+  return words.map((w) => (w === w.toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w)).join(' ')
+}
+
 export function WalletFeatureAccount({ account, disconnect }: { account: Account; disconnect: () => Promise<void> }) {
-  const label = account.label ?? 'Mobile wallet'
+  const label = walletDisplayName(account.label)
   const { tintColor } = useTheme()
   const { toast } = useToast()
   const [isDisconnecting, setIsDisconnecting] = useState(false)

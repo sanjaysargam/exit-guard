@@ -38,6 +38,12 @@ function isWalletConnectionCanceled(error: unknown) {
   )
 }
 
+function isWalletNotFound(error: unknown) {
+  return (
+    getErrorCode(error) === 'ERROR_WALLET_NOT_FOUND' || getErrorMessage(error).includes('Found no installed wallet')
+  )
+}
+
 export function WalletUiConnectButton({
   children = 'Connect Wallet',
   connect,
@@ -56,21 +62,28 @@ export function WalletUiConnectButton({
       await connect()
     } catch (error) {
       const isCanceled = isWalletConnectionCanceled(error)
+      const noWallet = !isCanceled && isWalletNotFound(error)
 
       toast.show({
         actionLabel: 'Try again',
         description: isCanceled
           ? 'The wallet connection request was dismissed before authorization completed.'
-          : formatError(error),
+          : noWallet
+            ? 'Install a Solana wallet app such as Phantom or Solflare, then try again.'
+            : formatError(error),
         duration: 'persistent',
         id: WALLET_CONNECT_TOAST_ID,
-        label: isCanceled ? 'Wallet connection canceled' : 'Could not connect wallet',
+        label: isCanceled
+          ? 'Wallet connection canceled'
+          : noWallet
+            ? 'No Solana wallet found'
+            : 'Could not connect wallet',
         onActionPress: ({ hide }) => {
           hide(WALLET_CONNECT_TOAST_ID)
           void handleConnect()
         },
         placement: 'bottom',
-        variant: isCanceled ? 'warning' : 'danger',
+        variant: isCanceled || noWallet ? 'warning' : 'danger',
       })
     }
   }
