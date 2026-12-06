@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { Button } from 'heroui-native/button'
+import { Card } from 'heroui-native/card'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 
@@ -8,12 +9,19 @@ import { useWatchedWallet } from '@/features/guard/data-access/use-watched-walle
 import { GuardFeatureTriage } from '@/features/guard/guard-feature-triage'
 import { GuardUiWatchForm } from '@/features/guard/ui/guard-ui-watch-form'
 import { useTheme } from '@/features/shell/data-access/use-theme'
+import { BRAND, type IconName, ShellUiGradientCard, ShellUiIconBubble } from '@/features/shell/ui/shell-ui-brand'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { ellipsify } from '@/features/wallet/util/ellipsify'
 import { WalletUiConnectButton } from '@/features/wallet/ui/wallet-ui-connect-button'
 
 /** The Seeker SDK draws its own progress and error dialogs; rejections only need swallowing. */
 const ignore = () => undefined
+
+const FEATURES: { body: string; icon: IconName; title: string }[] = [
+  { body: 'Liquidity, dev holdings, pool score and price action', icon: 'speedometer-outline', title: 'Risk score per token' },
+  { body: 'Push alerts for pulls, dev dumps and crashes, even when closed', icon: 'notifications-outline', title: 'Rug alerts' },
+  { body: 'Sell into USDC, SOL or SKR through Jupiter', icon: 'flash-outline', title: 'One-tap exit' },
+]
 
 export function GuardFeatureEntry() {
   const wallet = useGuardWallet()
@@ -32,13 +40,39 @@ export function GuardFeatureEntry() {
 
   if (!address) {
     return (
-      <ShellUiPage centered>
-        <View className="items-center gap-3">
-          <Text className="text-3xl font-bold text-neutral-900 dark:text-white">Exit Guard</Text>
-          <Text className="text-center text-neutral-500">
-            Connect your wallet to see which of your tokens are at risk of a rug, a dev dump or a liquidity pull.
-          </Text>
-        </View>
+      <ShellUiPage>
+        <ShellUiGradientCard>
+          <ShellUiIconBubble background={BRAND.glass} color={BRAND.onGradient} icon="shield-checkmark" size={56} />
+          <View className="gap-2">
+            <Text style={{ color: BRAND.onGradient, fontSize: 30, fontWeight: '800', lineHeight: 36 }}>
+              Get out before the rug.
+            </Text>
+            <Text className="text-base leading-6" style={{ color: BRAND.onGradientMuted }}>
+              Exit Guard scores every token you hold, warns you when liquidity is pulled or the dev sells, and gets
+              you out in one tap.
+            </Text>
+          </View>
+          <View className="flex-row flex-wrap gap-2">
+            {['CoinGecko on-chain data', 'Jupiter swaps', 'Seeker ready'].map((tag) => (
+              <View className="rounded-full px-3 py-1" key={tag} style={{ backgroundColor: BRAND.glass }}>
+                <Text className="text-xs font-semibold" style={{ color: BRAND.onGradient }}>
+                  {tag}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </ShellUiGradientCard>
+        <Card className="w-full gap-4 p-4">
+          {FEATURES.map((f) => (
+            <View className="flex-row items-center gap-3" key={f.title}>
+              <ShellUiIconBubble icon={f.icon} />
+              <View className="flex-1">
+                <Text className="text-sm font-semibold text-neutral-900 dark:text-white">{f.title}</Text>
+                <Text className="text-xs text-neutral-500">{f.body}</Text>
+              </View>
+            </View>
+          ))}
+        </Card>
         {seeker.available ? (
           <>
             {/* The SDK's native SeekerConnectButton crashes under Fabric on RN 0.88 (its ComposeView is

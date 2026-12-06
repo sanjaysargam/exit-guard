@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { Pressable, View } from 'react-native'
 
 import { useTheme } from '@/features/shell/data-access/use-theme'
+import { ShellUiIconBubble } from '@/features/shell/ui/shell-ui-brand'
 import { useGetPrimarySkrDomain } from '@/features/wallet/data-access/use-get-primary-skr-domain'
 import { useHasSeekerGenesisToken } from '@/features/wallet/data-access/use-has-seeker-genesis-token'
 import { ellipsify } from '@/features/wallet/util/ellipsify'
@@ -47,12 +48,12 @@ export function WalletFeatureAccount({ account, disconnect }: { account: Account
   return (
     <Card className="gap-2 p-5">
       <View className="flex-row items-center gap-2">
-        <Ionicons color={tintColor} name="wallet-outline" size={22} />
+        <ShellUiIconBubble icon="wallet" />
         <Card.Title className="flex-1 text-xl font-bold">{label}</Card.Title>
         <Pressable
           accessibilityLabel="Disconnect wallet"
           accessibilityRole="button"
-          className="items-center justify-center rounded-full"
+          className="items-center justify-center rounded-full p-2"
           disabled={isDisconnecting}
           onPress={() => void handleDisconnect()}
         >

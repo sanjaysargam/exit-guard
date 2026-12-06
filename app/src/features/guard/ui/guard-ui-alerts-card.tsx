@@ -6,10 +6,12 @@ import { Text, View } from 'react-native'
 import type { GuardAlert } from '@/features/guard/data-access/guard-api'
 import { useAlerts } from '@/features/guard/data-access/use-alerts'
 import { useTheme } from '@/features/shell/data-access/use-theme'
+import { ShellUiIconBubble } from '@/features/shell/ui/shell-ui-brand'
 import { formatError } from '@/features/wallet/util/format-error'
 
 const CRITICAL_RED = '#dc2626'
 const WARNING_AMBER = '#d97706'
+const ON_GREEN = '#059669'
 const SHOWN = 5
 
 function timeAgo(iso: string): string {
@@ -56,9 +58,23 @@ export function GuardUiAlertsCard({ wallet }: { wallet: string }) {
   return (
     <Card className="w-full p-4">
       <Card.Body className="gap-3">
-        <View className="flex-row items-center gap-2">
-          <Ionicons color={tintColor} name={enabled ? 'notifications' : 'notifications-outline'} size={20} />
-          <Card.Title className="flex-1 text-lg font-bold">Rug alerts</Card.Title>
+        <View className="flex-row items-center gap-3">
+          <ShellUiIconBubble
+            background={enabled ? 'rgba(5, 150, 105, 0.12)' : undefined}
+            color={enabled ? ON_GREEN : tintColor}
+            icon={enabled ? 'notifications' : 'notifications-outline'}
+          />
+          <View className="flex-1 gap-0.5">
+            <Card.Title className="text-lg font-bold">Rug alerts</Card.Title>
+            <View className="flex-row items-center gap-1.5">
+              <View
+                style={{ backgroundColor: enabled ? ON_GREEN : '#a3a3a3', borderRadius: 4, height: 8, width: 8 }}
+              />
+              <Text className="text-xs font-semibold" style={{ color: enabled ? ON_GREEN : '#737373' }}>
+                {enabled ? 'Watching every 5 min' : 'Off'}
+              </Text>
+            </View>
+          </View>
           <Button
             isDisabled={busy}
             onPress={() => (enabled ? disable.mutate() : enable.mutate())}
