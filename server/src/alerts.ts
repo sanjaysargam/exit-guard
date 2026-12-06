@@ -147,7 +147,7 @@ export function detectTokenAlerts(
         'risk_up',
         current.riskLevel === 'critical' ? 'critical' : 'warning',
         `${sym}: risk raised to ${current.riskLevel}`,
-        `Exit Guard's risk score went from ${last.riskLevel} to ${current.riskLevel}. Open the app to see why.`,
+        `RugRadar's risk score went from ${last.riskLevel} to ${current.riskLevel}. Open the app to see why.`,
       ),
     )
   }

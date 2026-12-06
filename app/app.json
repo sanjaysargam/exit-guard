@@ -2,14 +2,15 @@
   "expo": {
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#4338CA",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
       "package": "fun.exitguard.app",
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
     },
     "experiments": {
       "reactCompiler": true,
@@ -19,7 +20,7 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "Exit Guard",
+    "name": "RugRadar",
     "orientation": "portrait",
     "plugins": [
       [
@@ -35,9 +36,9 @@
         {
           "android": {
             "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
+            "imageWidth": 120
           },
-          "backgroundColor": "#208AEF"
+          "backgroundColor": "#4338CA"
         }
       ],
       "expo-status-bar",
@@ -74,6 +75,7 @@
         "projectId": "69633625-0243-405f-9517-1c7d0da3d551"
       }
     },
-    "owner": "sanjaysargam"
+    "owner": "sanjaysargam",
+    "version": "1.0.0"
   }
 }

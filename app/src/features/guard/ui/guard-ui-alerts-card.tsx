@@ -95,7 +95,7 @@ export function GuardUiAlertsCard({ wallet }: { wallet: string }) {
           </View>
         ) : enabled ? (
           <Text className="text-xs text-neutral-500">
-            No alerts yet. Exit Guard checks this wallet every 5 minutes.
+            No alerts yet. RugRadar checks this wallet every 5 minutes.
           </Text>
         ) : null}
       </Card.Body>

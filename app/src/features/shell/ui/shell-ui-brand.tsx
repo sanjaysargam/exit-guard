@@ -4,7 +4,7 @@ import { useId, useState } from 'react'
 import { type StyleProp, StyleSheet, Text, View, type ViewStyle } from 'react-native'
 import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
-/** Exit Guard's brand gradient: shield blue into violet. */
+/** RugRadar's brand gradient: shield blue into violet. */
 export const BRAND = {
   from: '#1D4ED8',
   primary: '#208AEF',

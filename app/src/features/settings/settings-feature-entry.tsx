@@ -16,6 +16,7 @@ const LINKS: { icon: IconName; label: string; url: string }[] = [
   { icon: 'logo-github', label: 'Source code', url: APP_IDENTITY.uri },
   { icon: 'stats-chart-outline', label: 'Data by CoinGecko & GeckoTerminal', url: 'https://www.coingecko.com/en/api' },
   { icon: 'swap-horizontal-outline', label: 'Swaps routed by Jupiter', url: 'https://jup.ag' },
+  { icon: 'lock-closed-outline', label: 'Privacy policy', url: `${APP_IDENTITY.uri}/blob/master/PRIVACY.md` },
 ]
 
 export function SettingsFeatureEntry() {

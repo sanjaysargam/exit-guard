@@ -1,4 +1,4 @@
-# Exit Guard
+# RugRadar
 
 Rug, dev-dump and liquidity-pull alerts for the tokens you **already hold**, with a one-tap exit, built for the Solana Seeker phone.
 
@@ -8,7 +8,7 @@ Built for the Superteam × CoinGecko **Long Tail** hackathon, *Seeker Mobile App
 
 ## Why
 
-Most Solana memecoins rug or die. Price alerts fire after the crash. Exit Guard watches the on-chain signals that come *before* the crash on the tokens in your wallet, and gets you out in one tap.
+Most Solana memecoins rug or die. Price alerts fire after the crash. RugRadar watches the on-chain signals that come *before* the crash on the tokens in your wallet, and gets you out in one tap.
 
 ## Layout
 
@@ -125,7 +125,7 @@ Risk scoring lives in [`server/src/risk.ts`](server/src/risk.ts).
 | Liquidity pulled | `total_reserve_in_usd` from wallet balances | 30% below the hour's peak (critical at 60%) |
 | Developer selling | `developer_holding_percentage` from token info | down at least 1 point and 25% of the dev's holding |
 | Price crash | `price_usd` from wallet balances | 25% below the hour's peak (critical at 50%) |
-| Risk raised | Exit Guard's risk score | crosses into high or critical |
+| Risk raised | RugRadar's risk score | crosses into high or critical |
 
 Each wallet, token and alert type fires at most once an hour, and positions under $5 are ignored. Every screen that shows this data carries the attribution *"Data provided by CoinGecko · On-chain data provided by GeckoTerminal"*.
 

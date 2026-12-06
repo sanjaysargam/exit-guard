@@ -45,10 +45,10 @@ export function GuardFeatureEntry() {
           <ShellUiIconBubble background={BRAND.glass} color={BRAND.onGradient} icon="shield-checkmark" size={56} />
           <View className="gap-2">
             <Text style={{ color: BRAND.onGradient, fontSize: 30, fontWeight: '800', lineHeight: 36 }}>
-              Get out before the rug.
+              See the rug coming.
             </Text>
             <Text className="text-base leading-6" style={{ color: BRAND.onGradientMuted }}>
-              Exit Guard scores every token you hold, warns you when liquidity is pulled or the dev sells, and gets
+              RugRadar scores every token you hold, warns you when liquidity is pulled or the dev sells, and gets
               you out in one tap.
             </Text>
           </View>

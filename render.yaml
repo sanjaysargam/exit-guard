@@ -1,4 +1,4 @@
-# Render Blueprint: deploys the Exit Guard backend on the free plan.
+# Render Blueprint: deploys the RugRadar backend on the free plan.
 # Render dashboard → New → Blueprint → pick this repo. You'll be asked for COINGECKO_API_KEY.
 services:
   - type: web

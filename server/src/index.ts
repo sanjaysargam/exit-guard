@@ -142,7 +142,7 @@ app.onError((err, c) => {
 
 const port = Number(process.env.PORT ?? 8787)
 serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, () => {
-  console.log(`Exit Guard API listening on http://localhost:${port}`)
+  console.log(`RugRadar API listening on http://localhost:${port}`)
   console.log(`Alert store: ${storePath}`)
   if (process.env.DISABLE_WATCHER !== '1') {
     watcher.start()

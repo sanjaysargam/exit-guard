@@ -1,4 +1,4 @@
-// Client for the Exit Guard backend. The app never talks to CoinGecko directly,
+// Client for the RugRadar backend. The app never talks to CoinGecko directly,
 // so no API key ships in the APK.
 
 export type RiskLevel = 'low' | 'medium' | 'high' | 'critical'
@@ -41,7 +41,7 @@ async function getJson<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, init)
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as { error?: string } | null
-    throw new Error(body?.error ?? `Exit Guard API error ${res.status}`)
+    throw new Error(body?.error ?? `RugRadar API error ${res.status}`)
   }
   return (await res.json()) as T
 }

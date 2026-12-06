@@ -35,7 +35,7 @@ interface StoredClusterState {
   clusters?: StoredCluster[]
 }
 
-// Exit Guard works on real holdings and Jupiter swaps, which only exist on mainnet.
+// RugRadar works on real holdings and Jupiter swaps, which only exist on mainnet.
 const DEFAULT_CLUSTER_ID = 'solana:mainnet' as SolanaClusterId
 
 export const DEFAULT_CLUSTERS = [

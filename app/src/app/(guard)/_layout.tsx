@@ -16,7 +16,7 @@ export default function GuardLayout() {
               foregroundColor={foregroundColor}
               icon="shield-checkmark-outline"
               tintColor={tintColor}
-              title="Exit Guard"
+              title="RugRadar"
             />
           ),
           title: 'Guard',

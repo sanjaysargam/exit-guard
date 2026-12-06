@@ -10,7 +10,7 @@ import { APP_IDENTITY } from '@/features/core/data-access/app-identity'
 
 const AUTHORIZATION_KEY = ['seeker-authorization'] as const
 
-// Exit Guard reads real holdings and swaps through Jupiter, which only exist on mainnet.
+// RugRadar reads real holdings and swaps through Jupiter, which only exist on mainnet.
 const CHAIN = 'solana:mainnet'
 
 let configured: Promise<void> | null = null

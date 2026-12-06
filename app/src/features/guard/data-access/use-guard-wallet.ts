@@ -6,7 +6,7 @@ import { seekerSignTransaction, useSeekerConnect } from '@/features/seeker/data-
 export type GuardWalletSource = 'seeker' | 'mwa'
 
 /**
- * The wallet Exit Guard acts for: a Seeker Connect authorization when there is one, else the
+ * The wallet RugRadar acts for: a Seeker Connect authorization when there is one, else the
  * Mobile Wallet Adapter account. Both sign the same serialized transaction bytes.
  */
 export function useGuardWallet() {
